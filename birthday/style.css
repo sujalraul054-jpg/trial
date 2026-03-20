@@ -1,0 +1,77 @@
+body {
+  background: #111;
+  color: #ffd700;
+  text-align: center;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+.cake {
+  position: relative;
+  margin: 50px auto;
+  width: 250px;
+  height: 200px;
+}
+
+.cake-emoji {
+  font-size: 6rem;
+  display: block;
+}
+
+.candles {
+  display: flex;
+  justify-content: space-around;
+  position: absolute;
+  top: -30px; /* position flames above emoji */
+  width: 100%;
+}
+
+ /* .candle {  
+  display: flex;
+  justify-content: center;  
+  gap: 20px;                 
+  position: absolute;
+  top: -30px;
+  width: 100%;*/
+.candles {
+  display: flex;
+  justify-content: center;   /* instead of space-around */
+  gap: 20px;                 /* controls spacing between candles */
+  position: absolute;
+  top: -30px;
+  width: 100%;
+
+  width: 15px;
+  height: 40px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #fff,
+    #fff 5px,
+    #00f 5px,
+    #00f 10px
+  );
+  border-radius: 3px;
+  position: relative;
+}  
+
+.flame {
+  width: 12px;
+  height: 20px;
+  background: radial-gradient(circle, yellow 40%, orange 70%, red 100%);
+  border-radius: 50%;
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: flicker 0.3s infinite;
+}
+
+@keyframes flicker {
+  0% { transform: translateX(-50%) scale(1); opacity: 1; }
+  50% { transform: translateX(-50%) scale(0.9); opacity: 0.7; }
+  100% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+}
+
+.footer {
+  margin-top: 20px;
+  font-size: 1.2em;
+}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head><link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<title>Birthday Wish</title>
+
+<style>
+
+body{
+    margin:0;
+    background: url("https://images.unsplash.com/photo-1513151233558-d860c5398176") no-repeat center center/cover;
+    text-align: Center;
+    font-family: 'Pacifico', cursive;
+
+}
+
+h1{
+    margin-top:30px;
+}
+
+.cake{
+    font-size:90px;
+    margin-top:40px;
+}
+
+.flame{
+    font-size:40px;
+    animation:flicker 0.15s infinite alternate;
+}
+
+@keyframes flicker{
+    from{opacity:1;}
+    to{opacity:0.4;}
+}
+
+#msg{
+    margin-top:30px;
+    font-size:25px;
+    color:rgb(255, 166, 0);
+}
+.decor{
+    position:fixed;
+    top:-10px;
+    width:8px;
+    height:14px;
+    background:red;
+    opacity:0.8;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh) rotate(360deg);
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>From Someone Who Really Cares :)</h1>
+<h2>Blow the candle 🕯️</h2>
+
+<div id="flame" class="flame">
+🕯️🕯️🕯️
+</div>
+<div class="cake">🎂</div>
+
+<div id="msg"></div>
+
+<script>
+
+let blown=false;
+
+navigator.mediaDevices.getUserMedia({audio:true})
+.then(function(stream){
+
+const audioContext = new AudioContext();
+const mic = audioContext.createMediaStreamSource(stream);
+const analyser = audioContext.createAnalyser();
+
+mic.connect(analyser);
+
+const data = new Uint8Array(analyser.frequencyBinCount);
+
+function check(){
+
+analyser.getByteFrequencyData(data);
+
+let volume = data.reduce((a,b)=>a+b)/data.length;
+
+if(volume > 60 && !blown){
+
+blown=true;
+
+document.getElementById("flame").style.display="none";
+
+document.getElementById("msg").innerHTML =
+"Happiest Birthday Bhrigu,<br>Will Be Always With You,<br>Enjoy Your Day,<br>And Do Well Ahead❤️";
+
+
+// 🎉 burst effect
+
+for(let i=0;i<120;i++){
+
+let c=document.createElement("div");
+
+c.style.position="fixed";
+c.style.width="10px";
+c.style.height="14px";
+
+c.style.left="50vw";
+c.style.top="40vh";
+
+c.style.background=
+"hsl("+Math.random()*360+",100%,50%)";
+
+c.style.pointerEvents="none";
+
+c.style.borderRadius="2px";
+
+c.style.transition="transform 1.2s ease-out, opacity 1.2s";
+
+document.body.appendChild(c);
+
+let x=(Math.random()*800-400);
+let y=(Math.random()*600-300);
+
+setTimeout(()=>{
+
+c.style.transform=
+"translate("+x+"px,"+y+"px) rotate("+Math.random()*720+"deg)";
+
+c.style.opacity="0";
+
+},10);
+
+setTimeout(()=>{
+
+c.remove();
+
+},1200);
+
+}
+
+}
+requestAnimationFrame(check);
+
+}
+
+check();
+
+})
+
+.catch(function(){
+document.getElementById("msg").innerHTML =
+"Allow microphone to blow candle 🎤";
+});
+for(let i=0;i<40;i++){
+
+let d=document.createElement("div");
+
+d.className="decor";
+
+d.style.left=Math.random()*100+"vw";
+
+d.style.background=
+"hsl("+Math.random()*360+",100%,50%)";
+
+d.style.animationDuration=
+(3+Math.random()*5)+"s";
+
+document.body.appendChild(d);
+
+
+}
+
+</script>
+
+</body>
+</html>
